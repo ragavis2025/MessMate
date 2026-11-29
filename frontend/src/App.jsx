@@ -11,6 +11,7 @@ import ViewFeedback from "./pages/Admin/viewFeedback";
 import Profile from "./pages/Student/profile";
 import AdminLayout from "./pages/Admin/adminlayout";
 import StudentLayout from "./pages/Student/studentlayout";
+import AdminLogin from "./pages/Authentication/adminlogin";
 
 function App() {
   return (
@@ -18,7 +19,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Register />} />
         <Route path="/login" element={<Login />} />
-         <Route path="/admin" element={<AdminLayout />}>
+        <Route path="/adminLogin" element={<AdminLogin />} />
+        <Route path="/admin" element={<AdminLayout />}>
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="addMenu" element={<AddMenu />} />
           <Route path="editMenu" element={<EditMenu />} />
