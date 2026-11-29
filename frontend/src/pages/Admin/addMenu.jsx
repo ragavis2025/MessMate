@@ -5,11 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 function AddMenu() {
     const navigate = useNavigate();
-    const {
-        register,
-        handleSubmit,
-        formState: { errors }
-    } = useForm({
+    const {register,handleSubmit,formState: { errors }} = useForm({
         resolver: zodResolver(addMenuSchema)
     });
 
@@ -29,15 +25,19 @@ function AddMenu() {
                     <label className="block font-semibold text-slate-700 mb-1">Enter Day</label>
                     <input type="text" required placeholder="Enter Day" {...register("day")} className="w-full border border-slate-300 rounded-xl p-3 mb-1 outline-none focus:border-teal-600"/>
                     <p className="text-red-500 text-sm mb-4"> {errors.day?.message}</p>
+                    
                     <label className="block font-semibold text-slate-700 mb-1">Breakfast</label>
                     <input type="text" required placeholder="Enter Breakfast" {...register("breakfast")} className="w-full border border-slate-300 rounded-xl p-3 mb-1 outline-none focus:border-teal-600"/>
                     <p className="text-red-500 text-sm mb-4"> {errors.breakfast?.message} </p>
+                    
                     <label className="block font-semibold text-slate-700 mb-1"> Lunch </label>
                     <input type="text" required placeholder="Enter Lunch" {...register("lunch")} className="w-full border border-slate-300 rounded-xl p-3 mb-1 outline-none focus:border-teal-600"/>
                     <p className="text-red-500 text-sm mb-4"> {errors.lunch?.message}</p>
+                    
                     <label className="block font-semibold text-slate-700 mb-1"> Dinner</label>
                     <input type="text" required placeholder="Enter Dinner" {...register("dinner")} className="w-full border border-slate-300 rounded-xl p-3 mb-1 outline-none focus:border-teal-600"/>
                     <p className="text-red-500 text-sm mb-4"> {errors.dinner?.message} </p>
+                    
                     <button type="submit" className="w-full bg-teal-700 text-white font-semibold text-lg p-3 rounded-xl mt-2 hover:bg-teal-800"> Add Menu</button>
                 </form>
             </div>

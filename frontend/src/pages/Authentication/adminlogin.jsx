@@ -19,7 +19,6 @@ function AdminLogin() {
 
     function handleSubmit(e) {
         e.preventDefault();
-
         const adminEmail = "admin@messmate.com";
         const adminPassword = "admin123";
 
@@ -33,16 +32,17 @@ function AdminLogin() {
     }
 
     return (
-        <div >
-          <div>
-            <h1 >MessMate Admin</h1>
-            <p>Admin Login</p>
+        <div className="min-h-screen bg-slate-100 flex justify-center items-center p-6">
+          <div className="bg-white w-full max-w-md p-8 rounded-2xl shadow-lg">
+            <h1 className="text-3xl font-bold text-teal-700 text-center mb-2">MessMate Admin</h1>
+            <p className="text-xl text-slate-600 text-center mb-6">Admin Login</p>
+            <hr className="border-t-2 border-teal-600 mb-6" />
             <form onSubmit={handleSubmit}>
-                <label>Email</label>
-                <input type="email" name="email" required placeholder="Enter Admin Email" onChange={handleChange}/>
-                <label>Password</label>
-                <input type="password" name="password" required placeholder="Enter Admin Password" onChange={handleChange}/>
-                <button type="submit">Admin Login</button>
+                <label className="block font-semibold text-slate-700 mb-1">Email</label>
+                <input type="email" name="email" required placeholder="Enter Admin Email" onChange={handleChange} className="w-full border border-slate-300 rounded-xl p-3 mb-5 outline-none focus:border-teal-600"/>
+                <label className="block font-semibold text-slate-700 mb-1">Password</label>
+                <input type="password" name="password" required placeholder="Enter Admin Password" onChange={handleChange} className="w-full border border-slate-300 rounded-xl p-3 mb-5 outline-none focus:border-teal-600"/>
+                <button type="submit" className="w-full bg-teal-700 text-white font-semibold text-lg p-3 rounded-xl hover:bg-teal-800">Admin Login</button>
             </form>
           </div>
         </div>

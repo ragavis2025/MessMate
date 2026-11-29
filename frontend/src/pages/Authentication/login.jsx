@@ -43,7 +43,8 @@ function Login() {
                 <label htmlFor="password" className="block font-semibold text-slate-700 mb-2">Password: </label>
                 <input type="password" id ="password" name="password" placeholder="Enter your password" onChange={handleChange} className="w-full border border-slate-300 rounded-xl p-3 mb-4 outline-none focus:border-teal-600"/>
                 <button type="submit" className="w-full bg-teal-700 text-white font-semibold text-lg p-3 rounded-xl hover:bg-teal-800">Login</button>
-                <p className="text-center text-slate-600 mt-6">Don't have an account?<Link to="/" className="text-teal-700 font-bold ml-2 hover:underline"> Register</Link></p>
+                <p className="text-center text-slate-600 mt-6">Don't have an account?<Link to="/register" className="text-teal-700 font-bold ml-2 hover:underline"> Register</Link></p>
+                <p className="text-center text-slate-600 mt-4">Are you an Admin?<Link to="/adminLogin" className="text-teal-700 font-bold ml-2 hover:underline">Admin Login</Link></p> 
             </form>
           </div>
         </div>

@@ -11,7 +11,7 @@ function Register(){
     function onSubmit1(data){
         console.log(data)
         alert("register success")
-        navigate("/login",{
+        navigate("/",{
             state:data
         })
     }
@@ -59,8 +59,7 @@ function Register(){
             
             <button type="submit" className="w-full bg-teal-700 text-white p-2 rounded mt-4 hover:bg-teal-800">Submit</button>  
             
-            <p className="text-center mt-4 text-sm">Already have an account?<Link to="/login" className="text-teal-700 font-semibold ml-1"> Login</Link></p>
-            <p className="text-center text-slate-600 mt-4">Are you an Admin?<Link to="/adminLogin" className="text-teal-700 font-bold ml-2 hover:underline">Admin Login</Link></p> 
+            <p className="text-center mt-4 text-sm">Already have an account?<Link to="/" className="text-teal-700 font-semibold ml-1"> Login</Link></p>
         </form>
       </div>
     )
