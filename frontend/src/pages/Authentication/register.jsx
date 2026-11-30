@@ -18,7 +18,7 @@ function Register(){
     return(
       <div className="min-h-screen bg-slate-100 flex justify-center items-center p-4">
         <form onSubmit={handleSubmit(onSubmit1)} className="bg-white w-full max-w-xl p-8 rounded-2xl shadow-lg">
-            <h1 className="text-4xl font-bold text-teal-700 text-center mb-2">MessMate Register</h1>
+            <h1 className="text-4xl font-bold text-teal-700 text-center mb-2">MessMate Register Page</h1>
             <h2 className="text-xl text-slate-600 text-center mb-4">Create Your Account</h2>
             <hr className="border-t-2 border-teal-600 mb-6" />
             <label htmlFor="name" className="block font-semibold text-slate-700 mb-2">Name: </label>
