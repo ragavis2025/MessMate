@@ -1,11 +1,10 @@
-import { useLocation, useNavigate , Link } from "react-router-dom";
+import { useNavigate , Link } from "react-router-dom";
 import { useState } from "react";
-import { email } from "zod";
+import API from "../../components/api";
 
 
 function Login() {
     const navigate = useNavigate();
-    const location = useLocation();
     const [logindata,setLoginData]=useState({
         email:"",
         password:""
@@ -16,20 +15,18 @@ function Login() {
             [e.target.name]:e.target.value
         });
     }
-    function handleSubmit(e){
+    const handleSubmit = async (e) =>{
         e.preventDefault();
-        const registerdata = location.state;
-        if(registerdata.email === logindata.email && registerdata.password === logindata.password){
-            console.log("Login successful");
-            navigate("/student/dashboard",{
-                state:logindata
-            });
-        }
-        else{
-            console.log("Invalid email or password");
-        }
         console.log("Login data:",logindata);
-        console.log("Register Data:",registerdata);
+        try{
+            const response = await API.post("/api/users/login", logindata)
+            if(response.data.success === true){
+                alert("login success");
+                navigate("/student/dashboard", {state: response.data.user})
+            }
+        } catch(error){
+            console.log(error.response.data);
+        }
     }
 
     return (
