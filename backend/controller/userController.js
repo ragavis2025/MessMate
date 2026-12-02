@@ -18,7 +18,7 @@ const registerUser = async(req, res) =>{
         if(existinguser){
             return res.status(409).json({
             success: false,
-            message: "User already exists",
+            message: "User already exists!",
             data: email
             })
         }
@@ -42,7 +42,7 @@ const registerUser = async(req, res) =>{
         console.log(data)
         res.status(200).json({
             success: true,
-            message: "Registration successful",
+            message: "Registration successful!!",
             data: data
         })
 
@@ -77,7 +77,6 @@ const loginUser = async(req,res) => {
                 message:"Password is wrong"
             })
         }
-
 
         res.status(200).json({
             success: true,
