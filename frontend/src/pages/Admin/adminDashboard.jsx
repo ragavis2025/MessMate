@@ -8,7 +8,12 @@ function AdminDashboard() {
     useEffect(()=>{
         const getdata = async()=>{
             try{
-                const response = await API.get("/api/users/getusers")
+                const token = localStorage.getItem("token");
+                const response = await API.get("/api/users/getusers",{
+                    headers:{
+                        Authorization:`Bearer ${token}`
+                    }
+                });
                 if(response.data.success === true){
                     setUserdata(response.data.data)
                 }
@@ -35,6 +40,7 @@ function AdminDashboard() {
                     <li>View Student Feedback</li>
                 </ul>
                 <div className="overflow-x-auto border border-gray-300 rounded-lg mt-6">
+                    <p className="text-xl font-bold text-teal-700 text-center mb-3">Student Details</p>
                     <table className="w-full border-collapse text-left">
                         <thead className="bg-white text-black">
                             <tr>

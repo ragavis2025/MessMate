@@ -44,11 +44,6 @@ const userSchema = new mongoose.Schema({
         required: true,
         minlength: [10, "Phone number must contain 10 digits"],
         maxlength: [10, "Phone number must contain 10 digits"]
-    },
-    role: {
-        type: String,
-        required: true,
-        default: "student"
     }
 });
 

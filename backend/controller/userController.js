@@ -1,5 +1,6 @@
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
 
 const registerUser = async(req, res) =>{
     try{
@@ -34,8 +35,7 @@ const registerUser = async(req, res) =>{
             roomno,
             rollno,
             year,
-            phoneno,
-            role: "student"
+            phoneno
         })
 
         await data.save()
@@ -47,6 +47,19 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
+        if(error.message === "ValidationError"){
+            return res.status(409).json({
+                success:false,
+                message:"Validation Error",
+                data: error.message
+            })
+        }
+        if(error.code === 11000){
+            return res.status(409).json({
+                success:false,
+                message:"Email already exist error"
+            })
+        }
         res.status(500).json({
             success: false,
             message: "Registration failed",
@@ -77,10 +90,20 @@ const loginUser = async(req,res) => {
                 message:"Password is wrong"
             })
         }
+        const token = jwt.sign({
+            id : user._id,
+            role : "admin"
+        }, process.env.JWT_SECRET,{
+            expiresIn :"1d"
+        })
+
+        console.log(token)
+
 
         res.status(200).json({
             success: true,
             message: "login success",
+            token : token,
             user: {
                 id: user._id,
                 name: user.name,
@@ -90,8 +113,7 @@ const loginUser = async(req,res) => {
                 roomno: user.roomno,
                 rollno: user.rollno,
                 year: user.year,
-                phoneno: user.phoneno,
-                role: user.role
+                phoneno: user.phoneno
             }
         })
     } catch(error){
