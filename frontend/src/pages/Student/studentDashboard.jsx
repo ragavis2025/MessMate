@@ -1,6 +1,33 @@
+import { useEffect } from "react";
+import { useState } from "react";
 import API from "../../components/api";
 
 function StudentDashboard() {
+    const [userData,setUserdata]=useState("")
+    useEffect(()=>{
+        const getdata = async()=>{
+            try{
+                const token = localStorage.getItem("token")
+                const response = await API.get("api/users/getuserbyId",{
+                    headers:{
+                        Authorization:`Bearer ${token}`
+                    }
+                });
+                if(response.data.success === true){
+                    setUserdata(response.data.data);
+                }else{
+                    console.log(response.data.message);
+                }
+            }catch(error){
+                console.error(error.response.data);
+            }
+        }
+        getdata()
+    },[]);
+
+
+
+
     const checkendpoint = async ()=>{
         const response = await API.get("/api/get")
         console.log(response.data);
@@ -22,6 +49,17 @@ function StudentDashboard() {
                 <li>Update Personal Details</li>
             </ul><br />
             <button onClick={checkendpoint}>Button1 for checking backend connection</button>
+            <h2>Student Details</h2>
+
+            <p>Name: {userData.name}</p>
+            <p>Email: {userData.email}</p>
+            <p>Age: {userData.age}</p>
+            <p>Block: {userData.block}</p>
+            <p>Room number: {userData.roomno}</p>
+            <p>Roll Number: {userData.rollno}</p>
+            <p>Year: {userData.year}</p>
+            <p>Phone Number: {userData.phoneno}</p>
+            <p>Role: {userData.role}</p>
             </div>
         </div>
     );

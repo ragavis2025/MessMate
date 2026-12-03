@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import API from "../../components/api";
+import {jwtDecode} from "jwt-decode";
 
 function AdminLogin() {
     const navigate = useNavigate();
@@ -19,12 +20,15 @@ function AdminLogin() {
 
     const handleSubmit = async(e)=>{
         e.preventDefault();
-        const response = await API.post("/api/users/login",logindata);
+        const response = await API.post("/api/auth/login",logindata);
         console.log("Login Response:", response.data);
         if (response.data.success === true) {
             localStorage.setItem("token",response.data.token)
+            const decode = jwtDecode(response.data.token)
+            if(decode.role === "admin"){
             alert("Admin Login Successful");
-            navigate("/admin/dashboard");
+            navigate("/admin/dashboard",{state:response.data.user});
+            }
         }
         else {
             alert("Invalid Admin Credentials");
