@@ -1,4 +1,3 @@
-
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import API from "../../components/api";
@@ -20,8 +19,6 @@ function AdminLogin() {
 
     const handleSubmit = async(e)=>{
         e.preventDefault();
-        //const adminEmail = "admin@messmate.com";
-        //const adminPassword = "admin123";
         const response = await API.post("/api/users/login",logindata);
         console.log("Login Response:", response.data);
         if (response.data.success === true) {
