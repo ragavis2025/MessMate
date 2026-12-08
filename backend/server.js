@@ -6,7 +6,7 @@ const dotenv = require("dotenv")
 
 dotenv.config()
 connectDB()
-const allowedorigins = ["http://localhost:5175"]
+const allowedorigins = ["http://localhost:5174","mess-mate-lilac.vercel.app"]
 
 const corsOptions = {
     origin:function(origin,callback){
