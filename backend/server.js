@@ -6,7 +6,7 @@ const dotenv = require("dotenv")
 
 dotenv.config()
 connectDB()
-const allowedorigins = ["http://localhost:5174","https://mess-mate-lilac.vercel.app"]
+const allowedorigins = ["http://localhost:5173","https://mess-mate-lilac.vercel.app"]
 
 const corsOptions = {
     origin:function(origin,callback){
@@ -26,6 +26,8 @@ const corsOptions = {
 
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
+const menuRoutes = require("./routes/menuRoutes")
+const mealResponseRoutes = require("./routes/mealResponseRoutes");
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratemiddleware")
 
@@ -35,6 +37,8 @@ app.use(express.json())
 app.use(limiter)
 app.use("/api/users",limiter, userRoutes);
 app.use("/api/auth",limiter, authRoutes);
+app.use("/api/menus", menuRoutes)
+app.use("/api/meal-responses", mealResponseRoutes);
 
 app.use(errormiddleware)
 

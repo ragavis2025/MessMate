@@ -25,13 +25,6 @@ function StudentDashboard() {
         getdata()
     },[]);
 
-
-
-
-    const checkendpoint = async ()=>{
-        const response = await API.get("/api/get")
-        console.log(response.data);
-    }
     return (
         <div className="min-h-screen bg-slate-100 p-6">
 
@@ -48,7 +41,6 @@ function StudentDashboard() {
                 <li>Submit Meal Feedback</li>
                 <li>Update Personal Details</li>
             </ul><br />
-            <button onClick={checkendpoint}>Button1 for checking backend connection</button>
             <h2>Student Details</h2>
 
             <p>Name: {userData.name}</p>

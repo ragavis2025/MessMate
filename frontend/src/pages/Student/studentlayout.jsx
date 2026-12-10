@@ -11,6 +11,7 @@ function StudentLayout() {
                 <Link to="/student/menu" className="text-slate-700 font-semibold hover:text-teal-700">View Menu</Link><br />
                 <Link to="/student/feedback" className="text-slate-700 font-semibold hover:text-teal-700">Submit Feedback</Link><br />
                 <Link to="/student/profile" className="text-slate-700 font-semibold hover:text-teal-700">My Profile</Link><br />
+                <Link to="/student/mealSelection" className="text-slate-700 font-semibold hover:text-teal-700">Meal Selection</Link>
             </nav>
             <main className="p-6">
             <Outlet />

@@ -5,7 +5,7 @@ const authmiddleware = async (req,res,next)=>{
     try{
         const authheader = req.headers.authorization;
         if(!authheader || !authheader.startsWith("Bearer ")){
-            return res.status(400).json({
+            return res.status(401).json({
                 success:false,
                 message:"Access denied,Token required"
             })
@@ -17,7 +17,7 @@ const authmiddleware = async (req,res,next)=>{
         )
         const user = await User.findById(decoded.id).select("_id role")
         if(!user){
-            return res.status(400).json({
+            return res.status(401).json({
                 success:false,
                 message:"User account not found"
             })
@@ -33,7 +33,7 @@ const authmiddleware = async (req,res,next)=>{
         if(error.name ==="TokenExpiredError" || error.name === "JsonWebTokenError"){
             return res.status(401).json({
                 success: false,
-                message: "Invalid or Expired Toked"
+                message: "Invalid or Expired Token"
             })
         }
         return res.status(500).json({
