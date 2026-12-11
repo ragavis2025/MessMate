@@ -28,6 +28,7 @@ const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
 const menuRoutes = require("./routes/menuRoutes")
 const mealResponseRoutes = require("./routes/mealResponseRoutes");
+const feedbackRoutes = require("./routes/feedbackRoutes");
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratemiddleware")
 
@@ -39,7 +40,7 @@ app.use("/api/users",limiter, userRoutes);
 app.use("/api/auth",limiter, authRoutes);
 app.use("/api/menus", menuRoutes)
 app.use("/api/meal-responses", mealResponseRoutes);
-
+app.use("/api/feedback", feedbackRoutes);
 app.use(errormiddleware)
 
 app.listen(5000,()=>{

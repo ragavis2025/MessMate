@@ -17,7 +17,7 @@ const mealResponseSchema = new mongoose.Schema({
         enum: ["Yes", "No"],
         required: true
     }
-}, { timestamps: true });
+});
 
 mealResponseSchema.index({ student: 1, menu: 1 }, { unique: true });
 
